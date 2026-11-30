@@ -2,6 +2,7 @@ import session, { Session } from "express-session";
 import { memberStatus, MemberType } from "./enum/member.enum";
 import { Request } from "express";
 export interface Member {
+  [x: string]: any;
   memberType: MemberType;
   memberStatus: memberStatus;
   memberNick: string;

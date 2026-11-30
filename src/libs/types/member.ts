@@ -43,6 +43,13 @@ export interface MemberUpdateInput {
   memberImage?: string;
 }
 
+export interface Extendedrequest extends Request {
+  member: Member;
+  session: Session & { member: Member };
+  file: Express.Multer.File;
+  files: Express.Multer.File[];
+}
+
 export interface Adminrequest extends Request {
   member: Member;
   session: Session & { member: Member };

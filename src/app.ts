@@ -21,7 +21,6 @@ const store = new MongoStore({
 //1 - Entrance
 //SSR (Server-Side Rendering)
 const app = express();
-console.log("__dirname:", __dirname);
 app.use(express.static(path.join(__dirname, "public"))); //middleware Dp > public >ochiqlanadi.
 app.use(express.urlencoded({ extended: true })); //middleware Dp > tradional API support
 app.use(express.json()); //middleware DP > Rest IP support

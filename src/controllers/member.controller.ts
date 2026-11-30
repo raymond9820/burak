@@ -1,7 +1,7 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import { T } from "../libs/types/common";
 import MemberService from "../models/Members.service";
-import { loginInput, MemberInput } from "../libs/types/member";
+import { Extendedrequest, loginInput, MemberInput } from "../libs/types/member";
 import Errors, { HttpCode, Message } from "../libs/types/Errors";
 import AuthService from "../models/auth.service";
 import { AUTH_TIMER } from "../libs/types/config";
@@ -53,20 +53,51 @@ memberController.login = async (req: Request, res: Response) => {
   }
 };
 
-memberController.verifyAuth = async (req: Request, res: Response) => {
+memberController.logout = (req: Extendedrequest, res: Response) => {
   try {
-    let member = null;
-    const token = req.cookies["accessToken"];
-    if (token) member = await authService.checkAuth(token);
+    console.log("logout");
+    res.cookie("accessToken", null, { maxAge: 0, httpOnly: true });
+    res.status(HttpCode.OK).json({ logout: true });
+  } catch (err) {
+    console.log("ERORR, login: ", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standart.code).json(Errors.standart);
+  }
+};
 
-    if (!member) {
+memberController.verifyAuth = async (
+  req: Extendedrequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const token = req.cookies["accessToken"];
+    if (token) req.member = await authService.checkAuth(token);
+    if (!req.member) {
       throw new Errors(HttpCode.UNAUTHORIZED, Message.NOT_AUTHORIZED);
     }
-    res.status(HttpCode.OK).json({ member: member });
+    next();
   } catch (err) {
     console.log("ERORR,verifyAuth:", err);
     if (err instanceof Errors) res.status(err.code).json(err);
     else res.status(Errors.standart.code).json(Errors.standart);
   }
 };
+
+memberController.retrieveAuth = async (
+  req: Extendedrequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const token = req.cookies["accessToken"];
+    if (token) req.member = await authService.checkAuth(token);
+
+    next();
+  } catch (err) {
+    console.log("ERORR,retrieveAuth:", err);
+    next();
+  }
+};
+
 export default memberController;

@@ -5,6 +5,7 @@ import express from "express";
 const router = express.Router();
 import memberController from "./controllers/member.controller";
 import { verify } from "jsonwebtoken";
+import makeUploader from "./libs/utils/uploader";
 
 // asnwer response Json format:
 //member
@@ -21,6 +22,15 @@ router.get(
   memberController.getMemberDetail,
 );
 
+router.post(
+  "/member/update",
+  memberController.verifyAuth,
+  makeUploader("members").single("memberImage"),
+  memberController.updateMember,
+);
+
 //Product
+
+//Order
 
 export default router;

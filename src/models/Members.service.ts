@@ -19,6 +19,7 @@ class MemberService {
   //SPA
   //Define
   //database
+  //any user use it
   public async signup(input: MemberInput): Promise<Member> {
     const exist = await this.memberModel;
     const salt = await bcrypt.genSalt();
@@ -58,7 +59,7 @@ class MemberService {
     if (!isMacht) {
       throw new Errors(HttpCode.UNAUTHORIZED, Message.WRONG_PASSWORD);
     }
-    return await this.memberModel.findById(member._id).lean().lean().exec();
+    return await this.memberModel.findById(member._id).lean().exec();
   }
 
   public async getMemberDetail(member: Member): Promise<Member> {
@@ -69,9 +70,20 @@ class MemberService {
     if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
     return result;
   }
-
+  public async updateMember(
+    member: Member,
+    input: MemberUpdateInput,
+  ): Promise<Member> {
+    const memberId = shapeIntoMongooseObjectId(member._id);
+    const result = await this.memberModel
+      .findOneAndUpdate({ _id: memberId }, input, { new: true })
+      .exec();
+    if (!result)
+      throw new Errors(HttpCode.NOT_MODEIFIED, Message.UPDATE_FAILED);
+    return result;
+  }
   //Define
-  // SSR
+  // SSR Only Admin use it
   public async processSignup(input: MemberInput): Promise<Member> {
     const exist = await this.memberModel
       .findOne({

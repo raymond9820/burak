@@ -22,6 +22,7 @@ const store = new MongoStore({
 //SSR (Server-Side Rendering)
 const app = express();
 app.use(express.static(path.join(__dirname, "public"))); //middleware Dp > public >ochiqlanadi.
+app.use("/uploads", express.static("./uploads"));
 app.use(express.urlencoded({ extended: true })); //middleware Dp > tradional API support
 app.use(express.json()); //middleware DP > Rest IP support
 app.use(cookieParser());
@@ -29,8 +30,6 @@ app.use(morgan(MORGAN_FORMAT)); //middleware Dp  > build Logging standard termin
 
 //2 - Sessionn
 
-//Tamg'a yaratish uchun asosan loginda))
-//req.cookie.sid => req.sessions. +number => Tamg'a o'qish
 //TCP3 integration
 app.use(
   session({

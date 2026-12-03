@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Request, response, Response } from "express";
 import { T } from "../libs/types/common";
 import MemberService from "../models/Members.service";
 import {
@@ -16,6 +16,19 @@ const memberService = new MemberService();
 const authService = new AuthService();
 
 const memberController: T = {};
+
+memberController.getRestaurant = async (req: Request, res: Response) => {
+  try {
+    console.log("getRestaurant");
+    const result = await memberService.getRestaurant();
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log("ERORR, getRestaurant: ", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standart.code).json(Errors.standart);
+  }
+};
+
 memberController.signup = async (req: Request, res: Response) => {
   try {
     console.log("signup");

@@ -9,7 +9,9 @@ import makeUploader from "./libs/utils/uploader";
 
 // asnwer response Json format:
 //member
-router.post("/member/login", memberController.login);
+
+(router.get("/member/restaurant", memberController.getRestaurant),
+  router.post("/member/login", memberController.login));
 router.post("/member/signup", memberController.signup);
 router.post(
   "/member/logout",

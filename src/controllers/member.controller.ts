@@ -89,8 +89,21 @@ memberController.updateMember = async (req: Extendedrequest, res: Response) => {
   try {
     console.log("UpdateMember ");
     const input: MemberUpdateInput = req.body;
-    if (req.file) input.memberImage = req.file.path;
+    if (req.file) input.memberImage = req.file.path.replace(/\\/, "/");
     const result = await memberService.updateMember(req.member, input);
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log("ERORR, UpdateMember: ", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standart.code).json(Errors.standart);
+  }
+};
+
+////
+memberController.getTopUsers = async (req: Request, res: Response) => {
+  try {
+    console.log("getTopUsers ");
+    const result = await memberService.getTopUSers();
     res.status(HttpCode.OK).json(result);
   } catch (err) {
     console.log("ERORR, UpdateMember: ", err);

@@ -82,6 +82,19 @@ class MemberService {
       throw new Errors(HttpCode.NOT_MODEIFIED, Message.UPDATE_FAILED);
     return result;
   }
+  public async getTopUSers(): Promise<Member[]> {
+    const result = await this.memberModel
+      .find({
+        memberType: MemberType.USER,
+        memberStatus: memberStatus.ACTIVE,
+        memberPoints: { $gte: 1 },
+      })
+      .sort({ memberPoints: -1 })
+      .limit(4)
+      .exec();
+    if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+    return result;
+  }
   //Define
   // SSR Only Admin use it
   public async processSignup(input: MemberInput): Promise<Member> {
@@ -106,7 +119,7 @@ class MemberService {
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
     }
   }
-  //Define
+
   public async processLogin(input: loginInput): Promise<Member> {
     const member = await this.memberModel
       .findOne({ memberNick: input.memberNick })

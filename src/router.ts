@@ -6,6 +6,7 @@ const router = express.Router();
 import memberController from "./controllers/member.controller";
 import { verify } from "jsonwebtoken";
 import makeUploader from "./libs/utils/uploader";
+import productController from "./controllers/product.controller";
 
 // asnwer response Json format:
 //member
@@ -34,6 +35,7 @@ router.post(
 router.get("/member/top-users", memberController.getTopUsers);
 
 //Product
+router.get("/product/all/:param", productController.getProducts);
 
 //Order
 

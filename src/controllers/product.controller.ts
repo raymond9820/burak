@@ -2,13 +2,39 @@ import { Request, Response } from "express";
 import { T } from "../libs/types/common";
 import Errors, { HttpCode, Message } from "../libs/types/Errors";
 import ProductService from "../models/product.service";
-import { ProductInput } from "../libs/types/product";
+import { Product, ProductInput, ProductInquiry } from "../libs/types/product";
 import { Adminrequest } from "../libs/types/member";
+import { ProductCollection } from "../libs/types/enum/product.enum";
 
 const productService = new ProductService();
 const productController: T = {};
 
-//BSSR
+//SPA
+productController.getProducts = async (req: Request, res: Response) => {
+  try {
+    console.log("getProducts");
+    const { page, limit, order, productCollection, search } = req.query;
+    const inquiry: ProductInquiry = {
+      order: String(order),
+      page: Number(page),
+      limit: Number(limit),
+    };
+    if (productCollection)
+      inquiry.productCollection = productCollection as ProductCollection;
+
+    if (search) inquiry.search = String(search);
+
+    const result = await productService.getProducts(inquiry);
+
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log("ERORR, getProducts: ", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standart.code).json(Errors.standart);
+  }
+};
+
+//SSR
 //Define
 productController.getAllProducts = async (req: Request, res: Response) => {
   try {

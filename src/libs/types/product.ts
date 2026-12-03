@@ -33,6 +33,14 @@ export interface ProductInput {
   productImages?: string[];
 }
 
+export interface ProductInquiry {
+  order: string;
+  page: number;
+  limit: number;
+  productCollection?: ProductCollection;
+  search?: string;
+}
+
 export interface ProductUpdateInput {
   _id: ObjectId;
   productStatus?: ProductStatus;

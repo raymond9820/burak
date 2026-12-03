@@ -1,11 +1,14 @@
 import { shapeIntoMongooseObjectId } from "../libs/types/config";
+import { ProductStatus } from "../libs/types/enum/product.enum";
 import Errors, { HttpCode, Message } from "../libs/types/Errors";
 import {
   Product,
   ProductInput,
+  ProductInquiry,
   ProductUpdateInput,
 } from "../libs/types/product";
 import productModel from "../schema/product.model";
+import { T } from "../libs/types/common";
 
 class ProductService {
   private readonly productModel;
@@ -14,6 +17,32 @@ class ProductService {
   }
 
   /** SPA*/
+
+  public async getProducts(inquiry: ProductInquiry): Promise<Product[]> {
+    const match: T = { productStatus: ProductStatus.PROCESS };
+
+    if (inquiry.productCollection)
+      match.productCollection = inquiry.productCollection;
+    if (inquiry.search) {
+      match.productName = { $regex: new RegExp(inquiry.search, "i") };
+    }
+
+    const sort: T =
+      inquiry.order === "productPrice"
+        ? { [inquiry.order]: 1 }
+        : { [inquiry.order]: -1 };
+
+    const result = await this.productModel
+      .aggregate([
+        { $match: match },
+        { $sort: sort },
+        { $skip: (inquiry.page * 1 - 1) * inquiry.limit },
+        { $limit: inquiry.limit * 1 },
+      ])
+      .exec();
+    if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
+    return result;
+  }
 
   /**SSR */
   public async getAllProducts(): Promise<Product[]> {
@@ -37,7 +66,7 @@ class ProductService {
     input: ProductUpdateInput,
   ): Promise<Product> {
     id = shapeIntoMongooseObjectId(id);
-    
+
     const result = await this.productModel
       .findOneAndUpdate({ _id: id }, input, { new: true })
       .exec();

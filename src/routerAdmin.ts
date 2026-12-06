@@ -27,6 +27,11 @@ routerAdmin.get(
   restaurantController.verifyRestaurant, //authorization
   productController.getAllProducts,
 );
+routerAdmin.get(
+  "/product/all",
+  restaurantController.verifyRestaurant, //authorization
+  productController.getAllProducts,
+);
 
 routerAdmin.post(
   "/product/create",

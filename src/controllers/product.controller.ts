@@ -3,7 +3,7 @@ import { T } from "../libs/types/common";
 import Errors, { HttpCode, Message } from "../libs/types/Errors";
 import ProductService from "../models/product.service";
 import { Product, ProductInput, ProductInquiry } from "../libs/types/product";
-import { Adminrequest } from "../libs/types/member";
+import { Adminrequest, Extendedrequest } from "../libs/types/member";
 import { ProductCollection } from "../libs/types/enum/product.enum";
 
 const productService = new ProductService();
@@ -25,6 +25,22 @@ productController.getProducts = async (req: Request, res: Response) => {
     if (search) inquiry.search = String(search);
 
     const result = await productService.getProducts(inquiry);
+
+    res.status(HttpCode.OK).json(result);
+  } catch (err) {
+    console.log("ERORR, getProducts: ", err);
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standart.code).json(Errors.standart);
+  }
+};
+
+productController.getProduct = async (req: Extendedrequest, res: Response) => {
+  try {
+    console.log("getProduct");
+    console.log("req.member:", req.member);
+    const { id } = req.params;
+    const memberId = req.member?._id ?? null;
+    const result = await productService.getProduct(memberId, id as string);
 
     res.status(HttpCode.OK).json(result);
   } catch (err) {

@@ -21,9 +21,13 @@ export enum Message {
   WRONG_PASSWORD = "wrong password , please try again!",
   NOT_AUTHORIZED = "you are not authorized to access this resource, please login!",
   TOKEN_CREATION_FAILED = "Token creation error!",
+  BAD_REQUEST = "BAD_REQUEST",
 }
 
 class Errors extends Error {
+  static standard(standard: any) {
+    throw new Error("Method not implemented.");
+  }
   public code: HttpCode;
   public message: Message;
 

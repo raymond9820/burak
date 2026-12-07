@@ -1,26 +1,41 @@
+// src/schema/Order.model.ts
 import mongoose, { Schema } from "mongoose";
+import { OrderStatus } from "../libs/types/enum/order.enum";
 
-const orderITemSchema = new Schema(
+// 1) Schema: Order document tuzilishi va validatsiya qoidalari
+const orderSchema = new Schema(
   {
-    itemQuantity: {
+    // 2) Buyurtmaning umumiy summasi (mahsulotlar + yetkazib berish)
+    orderTotal: {
       type: Number,
       required: true,
+      min: 0,
     },
-    itemPrice: {
-      type: Number,
-      required: true,
-    },
-    orderId: {
-      type: Schema.Types.ObjectId,
 
-      ref: "Order",
+    // 3) Yetkazib berish narxi (service'da: amount < 100 ? 5 : 0)
+    orderDelivery: {
+      type: Number,
+      required: true,
+      min: 0,
     },
-    productId: {
+
+    // 4) Buyurtma holati, enum'dagi qiymatlardan biri bo'lishi shart
+    orderStatus: {
+      type: String,
+      enum: OrderStatus,
+      default: OrderStatus.PAUSED,
+    },
+
+    // 5) Buyurtmani bergan member (members collection'iga havola)
+    memberId: {
       type: Schema.Types.ObjectId,
-      ref: "Product",
+      required: true,
+      ref: "Member",
     },
   },
+  // 6) timestamps: createdAt/updatedAt avtomatik; collection: DB'dagi aniq nom
   { timestamps: true, collection: "orders" },
 );
 
-export default mongoose.model("OrderItem", orderITemSchema);
+// 7) Model: service'da this.orderModel.create(...) shu orqali ishlaydi
+export default mongoose.model("Order", orderSchema);

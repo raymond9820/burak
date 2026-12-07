@@ -7,6 +7,7 @@ import memberController from "./controllers/member.controller";
 import { verify } from "jsonwebtoken";
 import makeUploader from "./libs/utils/uploader";
 import productController from "./controllers/product.controller";
+import orderControlller from "./controllers/order.controller";
 
 // asnwer response Json format:
 //member
@@ -43,5 +44,10 @@ router.get(
 );
 
 //Order
+router.post(
+  "/order/create",
+  memberController.verifyAuth,
+  orderControlller.createOrder,
+);
 
 export default router;

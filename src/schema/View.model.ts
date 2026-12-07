@@ -1,11 +1,11 @@
 import mongoose, { Schema } from "mongoose";
-import { viewGroup } from "../libs/types/enum/view.enum";
+import { ViewGroup } from "../libs/types/enum/view.enum";
 
 const viewSchema = new Schema(
   {
     viewGroup: {
       type: String,
-      enum: viewGroup,
+      enum: ViewGroup,
       required: true,
     },
     memberId: {

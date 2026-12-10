@@ -49,5 +49,10 @@ router.post(
   memberController.verifyAuth,
   orderControlller.createOrder,
 );
+router.get(
+  "/order/all",
+  memberController.verifyAuth,
+  orderControlller.getMyOrders,
+);
 
 export default router;

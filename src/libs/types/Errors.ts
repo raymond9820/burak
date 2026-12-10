@@ -22,6 +22,7 @@ export enum Message {
   NOT_AUTHORIZED = "you are not authorized to access this resource, please login!",
   TOKEN_CREATION_FAILED = "Token creation error!",
   BAD_REQUEST = "BAD_REQUEST",
+  NOT_FOUND = "NOT_FOUND",
 }
 
 class Errors extends Error {

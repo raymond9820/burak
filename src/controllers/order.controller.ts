@@ -4,7 +4,7 @@ import { Extendedrequest } from "../libs/types/member";
 import { Response } from "express";
 import OrderService from "../models/order.service";
 import memberController from "./member.controller";
-import { Order, OrderInquiry } from "../libs/types/order";
+import { Order, OrderInquiry, OrderUpdateInput } from "../libs/types/order";
 import { OrderStatus } from "../libs/types/enum/order.enum";
 
 const orderService = new OrderService();
@@ -38,6 +38,21 @@ orderControlller.getMyOrders = async (req: Extendedrequest, res: Response) => {
     res.status(HttpCode.CREATED).json(result);
   } catch (err) {
     console.log("Error in getMyOrder:", err);
+
+    if (err instanceof Errors) res.status(err.code).json(err);
+    else res.status(Errors.standart.code).json(Errors.standard);
+  }
+};
+
+orderControlller.updateOrder = async (req: Extendedrequest, res: Response) => {
+  try {
+    console.log("updateOrder");
+    const input: OrderUpdateInput = req.body;
+    const result = await orderService.updateOrder(req.member, input);
+
+    res.status(HttpCode.CREATED).json({ result });
+  } catch (err) {
+    console.log("Error udateOrder:", err);
 
     if (err instanceof Errors) res.status(err.code).json(err);
     else res.status(Errors.standart.code).json(Errors.standard);

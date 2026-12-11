@@ -4,7 +4,7 @@ export enum MemberType {
 }
 
 export enum memberStatus {
-  ACTIVE = "ACtiVE",
+  ACTIVE = "ACTIVE",
   BLOCK = "BLOCK",
   DELETE = "DELETE",
 }

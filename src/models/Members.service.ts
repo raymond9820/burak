@@ -107,6 +107,22 @@ class MemberService {
     if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
     return result;
   }
+
+  public async addUserPoints(member: Member, points: number): Promise<Member> {
+    const memberId = shapeIntoMongooseObjectId(member._id);
+    return await this.memberModel
+      .findOneAndUpdate(
+        {
+          _id: memberId,
+          memberType: MemberType.USER,
+          memberStatus: memberStatus.ACTIVE,
+        },
+        { $inc: { memberPoints: points } },
+        { new: true },
+      )
+      .exec();
+  }
+
   //Define
   // SSR Only Admin use it
   public async processSignup(input: MemberInput): Promise<Member> {

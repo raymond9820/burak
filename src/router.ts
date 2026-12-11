@@ -55,4 +55,10 @@ router.get(
   orderControlller.getMyOrders,
 );
 
+router.post(
+  "/order/update",
+  memberController.verifyAuth,
+  orderControlller.updateOrder,
+);
+
 export default router;
